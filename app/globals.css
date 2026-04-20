@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Psicología & Talento - Premium Wellness Color Palette */
+  --background: #F8F7F3;
+  --foreground: #5A6B5A;
+  
+  --card: #FFFFFF;
+  --card-foreground: #6F8F72;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #6F8F72;
+  
+  --primary: #6F8F72;
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #DAD7CD;
+  --secondary-foreground: #5A6B5A;
+  
+  --muted: #F5F5F0;
+  --muted-foreground: #A3B18A;
+  
+  --accent: #C9A14A;
+  --accent-foreground: #FFFFFF;
+  
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #DAD7CD;
+  --input: #DAD7CD;
+  --ring: #A3B18A;
+  
+  /* Custom brand colors */
+  --sage: #A3B18A;
+  --sage-light: #DAD7CD;
+  --botanical: #6F8F72;
+  --gold: #C9A14A;
+  --cream: #F8F7F3;
+  --beige: #F5F5F0;
+  
+  --chart-1: #A3B18A;
+  --chart-2: #6F8F72;
+  --chart-3: #C9A14A;
+  --chart-4: #DAD7CD;
+  --chart-5: #5A6B5A;
+  
+  --radius: 0.75rem;
+  
+  --sidebar: #F5F5F0;
+  --sidebar-foreground: #6F8F72;
+  --sidebar-primary: #6F8F72;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DAD7CD;
+  --sidebar-accent-foreground: #5A6B5A;
+  --sidebar-border: #DAD7CD;
+  --sidebar-ring: #A3B18A;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-botanical: var(--botanical);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Floating animation for panda */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+/* Bamboo leaf sway animations */
+@keyframes bamboo-sway-1 {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(4px) translateY(-3px) rotate(1deg);
+  }
+  50% {
+    transform: translateX(8px) translateY(-6px) rotate(2deg);
+  }
+  75% {
+    transform: translateX(4px) translateY(-3px) rotate(1deg);
+  }
+}
+
+@keyframes bamboo-sway-2 {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateX(-6px) translateY(-4px) rotate(-1.5deg);
+  }
+  66% {
+    transform: translateX(-10px) translateY(-8px) rotate(-2.5deg);
+  }
+}
+
+@keyframes bamboo-sway-3 {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(6px) translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-bamboo-1 {
+  animation: bamboo-sway-1 12s ease-in-out infinite;
+}
+
+.animate-bamboo-2 {
+  animation: bamboo-sway-2 14s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-bamboo-3 {
+  animation: bamboo-sway-3 10s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-bamboo-1,
+  .animate-bamboo-2,
+  .animate-bamboo-3 {
+    animation: none;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--botanical);
+}
